@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en" dir="ltr" class="plugin-pages plugin-id-default" data-has-hydrated="false">
+<head>
+<meta charset="UTF-8">
+<meta name="generator" content="Docusaurus v3.10.2">
+<title data-rh="true">graceful-shutdown</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:image" content="https://the-node-forge.github.io/graceful-shutdown/img/theNodeForge.png"><meta data-rh="true" name="twitter:image" content="https://the-node-forge.github.io/graceful-shutdown/img/theNodeForge.png"><meta data-rh="true" property="og:url" content="https://the-node-forge.github.io/graceful-shutdown/"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docusaurus_tag" content="default"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docsearch:docusaurus_tag" content="default"><meta data-rh="true" property="og:title" content="graceful-shutdown"><meta data-rh="true" name="description" content="A fully-configured TypeScript NPM package template with built-in CI/CD, automated tests, ESLint, Prettier, and Docusaurus documentation. Get started quickly with best practices for package development"><meta data-rh="true" property="og:description" content="A fully-configured TypeScript NPM package template with built-in CI/CD, automated tests, ESLint, Prettier, and Docusaurus documentation. Get started quickly with best practices for package development"><link data-rh="true" rel="icon" href="/graceful-shutdown/img/favicon.ico"><link data-rh="true" rel="canonical" href="https://the-node-forge.github.io/graceful-shutdown/"><link data-rh="true" rel="alternate" href="https://the-node-forge.github.io/graceful-shutdown/" hreflang="en"><link data-rh="true" rel="alternate" href="https://the-node-forge.github.io/graceful-shutdown/" hreflang="x-default"><script data-rh="true">function insertBanner(){var n=document.createElement("div");n.id="__docusaurus-base-url-issue-banner-container";n.innerHTML='\n<div id="__docusaurus-base-url-issue-banner" style="border: thick solid red; background-color: rgb(255, 230, 179); margin: 20px; padding: 20px; font-size: 20px;">\n   <p style="font-weight: bold; font-size: 30px;">Your Docusaurus site did not load properly.</p>\n   <p>A very common reason is a wrong site <a href="https://docusaurus.io/docs/docusaurus.config.js/#baseUrl" style="font-weight: bold;">baseUrl configuration</a>.</p>\n   <p>Current configured baseUrl = <span style="font-weight: bold; color: red;">/graceful-shutdown/</span> </p>\n   <p>We suggest trying baseUrl = <span id="__docusaurus-base-url-issue-banner-suggestion-container" style="font-weight: bold; color: green;"></span></p>\n</div>\n',document.body.prepend(n);var e=document.getElementById("__docusaurus-base-url-issue-banner-suggestion-container"),s=window.location.pathname,o="/"===s.substr(-1)?s:s+"/";e.textContent=o}document.addEventListener("DOMContentLoaded",function(){void 0===window.docusaurus&&insertBanner()})</script><link rel="stylesheet" href="/graceful-shutdown/assets/css/styles.099a7919.css">
+<script src="/graceful-shutdown/assets/js/runtime~main.6e7c1d94.js" defer="defer"></script>
+<script src="/graceful-shutdown/assets/js/main.61812847.js" defer="defer"></script>
+</head>
+<body>
+<svg style="display: none;"><defs>
+<symbol id="theme-svg-external-link" viewBox="0 0 24 24"><path fill="currentColor" d="M21 13v10h-21v-19h12v2h-10v15h17v-8h2zm3-12h-10.988l4.035 4-6.977 7.07 2.828 2.828 6.977-7.07 4.125 4.172v-11z"/></symbol>
+</defs></svg>
+<script>!function(){var t=function(){try{return new URLSearchParams(window.location.search).get("docusaurus-theme")}catch(t){}}()||function(){try{return window.localStorage.getItem("theme")}catch(t){}}();document.documentElement.setAttribute("data-theme",t||"light"),document.documentElement.setAttribute("data-theme-choice",t||"light")}(),function(){try{const c=new URLSearchParams(window.location.search).entries();for(var[t,e]of c)if(t.startsWith("docusaurus-data-")){var a=t.replace("docusaurus-data-","data-");document.documentElement.setAttribute(a,e)}}catch(t){}}()</script><div id="__docusaurus"><link rel="preload" as="image" href="/graceful-shutdown/img/theNodeForge.png"><link rel="preload" as="image" href="https://img.shields.io/npm/v/@the-node-forge/graceful-shutdown.svg"><link rel="preload" as="image" href="https://github.com/The-Node-Forge/graceful-shutdown/actions/workflows/ci.yaml/badge.svg"><link rel="preload" as="image" href="https://img.shields.io/badge/License-MIT-yellow.svg"><div role="region" aria-label="Skip to main content"><a class="skipToContent_fXgn" href="#__docusaurus_skipToContent_fallback">Skip to main content</a></div><nav aria-label="Main" class="theme-layout-navbar navbar navbar--fixed-top"><div class="navbar__inner"><div class="theme-layout-navbar-left navbar__items"><button aria-label="Toggle navigation bar" aria-expanded="false" class="navbar__toggle clean-btn" type="button"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-miterlimit="10" stroke-width="2" d="M4 7h22M4 15h22M4 23h22"></path></svg></button><a class="navbar__brand" href="/graceful-shutdown/"><div class="navbar__logo"><img src="/graceful-shutdown/img/theNodeForge.png" alt="The Node Forge Logo" class="themedComponent_mlkZ themedComponent--light_NVdE"><img src="/graceful-shutdown/img/theNodeForge.png" alt="The Node Forge Logo" class="themedComponent_mlkZ themedComponent--dark_xIcU"></div><b class="navbar__title text--truncate">graceful-shutdown</b></a><a class="navbar__item navbar__link" href="/graceful-shutdown/docs/intro">Docs</a><a class="navbar__item navbar__link" href="/graceful-shutdown/docs/api">API</a></div><div class="theme-layout-navbar-right navbar__items navbar__items--right"><a href="https://github.com/The-Node-Forge/graceful-shutdown" target="_blank" rel="noopener noreferrer" class="navbar__item navbar__link">GitHub<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a><div class="toggle_vylO colorModeToggle_DEke"><button class="clean-btn toggleButton_gllP toggleButtonDisabled_aARS" type="button" disabled="" title="system mode" aria-label="Switch between dark and light mode (currently system mode)"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_g3eP lightToggleIcon_pyhR"><path fill="currentColor" d="M12,9c1.65,0,3,1.35,3,3s-1.35,3-3,3s-3-1.35-3-3S10.35,9,12,9 M12,7c-2.76,0-5,2.24-5,5s2.24,5,5,5s5-2.24,5-5 S14.76,7,12,7L12,7z M2,13l2,0c0.55,0,1-0.45,1-1s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S1.45,13,2,13z M20,13l2,0c0.55,0,1-0.45,1-1 s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S19.45,13,20,13z M11,2v2c0,0.55,0.45,1,1,1s1-0.45,1-1V2c0-0.55-0.45-1-1-1S11,1.45,11,2z M11,20v2c0,0.55,0.45,1,1,1s1-0.45,1-1v-2c0-0.55-0.45-1-1-1C11.45,19,11,19.45,11,20z M5.99,4.58c-0.39-0.39-1.03-0.39-1.41,0 c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0s0.39-1.03,0-1.41L5.99,4.58z M18.36,16.95 c-0.39-0.39-1.03-0.39-1.41,0c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0c0.39-0.39,0.39-1.03,0-1.41 L18.36,16.95z M19.42,5.99c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06c-0.39,0.39-0.39,1.03,0,1.41 s1.03,0.39,1.41,0L19.42,5.99z M7.05,18.36c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06 c-0.39,0.39-0.39,1.03,0,1.41s1.03,0.39,1.41,0L7.05,18.36z"></path></svg><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_g3eP darkToggleIcon_wfgR"><path fill="currentColor" d="M9.37,5.51C9.19,6.15,9.1,6.82,9.1,7.5c0,4.08,3.32,7.4,7.4,7.4c0.68,0,1.35-0.09,1.99-0.27C17.45,17.19,14.93,19,12,19 c-3.86,0-7-3.14-7-7C5,9.07,6.81,6.55,9.37,5.51z M12,3c-4.97,0-9,4.03-9,9s4.03,9,9,9s9-4.03,9-9c0-0.46-0.04-0.92-0.1-1.36 c-0.98,1.37-2.58,2.26-4.4,2.26c-2.98,0-5.4-2.42-5.4-5.4c0-1.81,0.89-3.42,2.26-4.4C12.92,3.04,12.46,3,12,3L12,3z"></path></svg><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_g3eP systemToggleIcon_QzmC"><path fill="currentColor" d="m12 21c4.971 0 9-4.029 9-9s-4.029-9-9-9-9 4.029-9 9 4.029 9 9 9zm4.95-13.95c1.313 1.313 2.05 3.093 2.05 4.95s-0.738 3.637-2.05 4.95c-1.313 1.313-3.093 2.05-4.95 2.05v-14c1.857 0 3.637 0.737 4.95 2.05z"></path></svg></button></div><div class="navbarSearchContainer_Bca1"></div></div></div><div role="presentation" class="navbar-sidebar__backdrop"></div></nav><div id="__docusaurus_skipToContent_fallback" class="theme-layout-main main-wrapper mainWrapper_z2l0"><main><main class="container margin-vert--lg"><div style="text-align:center;margin-bottom:2rem"><img src="/graceful-shutdown/img/theNodeForge.png" alt="The Node Forge Logo" width="150" height="150" style="border-radius:50%"><h1 style="margin-top:1rem;font-size:2rem">The Node Forge presents:</h1></div><div align="center"><header><h1 id="graceful-shutdown">graceful-shutdown</h1></header><p><a href="https://www.npmjs.com/package/@the-node-forge/graceful-shutdown"><img src="https://img.shields.io/npm/v/@the-node-forge/graceful-shutdown.svg" alt="npm"></a>
+<a href="https://github.com/The-Node-Forge/graceful-shutdown/actions/workflows/ci.yaml"><img src="https://github.com/The-Node-Forge/graceful-shutdown/actions/workflows/ci.yaml/badge.svg" alt="CI"></a>
+<a href="https://opensource.org/licenses/MIT"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="License: MIT"></a></p><p><a href="https://the-node-forge.github.io/graceful-shutdown/">Documentation</a></p></div>
+<p>Shut Node servers down without dropping requests. On <code>SIGTERM</code> or <code>SIGINT</code> it stops
+accepting connections, lets in-flight requests finish, runs your cleanup hooks in
+order, then exits. If anything hangs, a timeout force-closes what&#x27;s left so the
+process never gets stuck.</p>
+<ul>
+<li><strong>Zero dependencies</strong>, ESM and CommonJS, full TypeScript types</li>
+<li>Works with Node <code>http</code> / <code>https</code>, Express, Koa and Fastify</li>
+<li>Idle keep-alive connections close at once; busy ones close after their response</li>
+<li>Ordered cleanup hooks with per-hook timeouts and an <code>AbortSignal</code></li>
+<li>Optional delay so load balancers stop routing to the instance first</li>
+<li>A second signal forces an immediate exit</li>
+</ul>
+<h2 id="installation">Installation</h2>
+<pre><code class="language-sh">npm install @the-node-forge/graceful-shutdown
+</code></pre>
+<p>Requires Node.js 22 or later.</p>
+<h2 id="usage">Usage</h2>
+<pre><code class="language-ts">import express from &#x27;express&#x27;;
+import { createShutdown } from &#x27;@the-node-forge/graceful-shutdown&#x27;;
+
+const app = express();
+const server = app.listen(3000);
+
+createShutdown({
+  servers: [server],
+  hooks: {
+    queue: () =&gt; worker.close(),
+    db: () =&gt; pool.end(),
+  },
+});
+</code></pre>
+<p>When the process receives <code>SIGTERM</code> (Docker, Kubernetes, systemd, Heroku and most
+platforms send it before stopping a container) or <code>SIGINT</code> (Ctrl+C):</p>
+<ol>
+<li><code>beforeShutdown</code> runs, e.g. to make readiness probes fail.</li>
+<li>It waits <code>delay</code> ms, so load balancers notice and stop sending traffic.</li>
+<li>The servers stop accepting connections. Idle keep-alive connections close at once.
+Requests already in progress finish, then their connections close.</li>
+<li>Hooks run one at a time, in order, each with its own timeout.</li>
+<li>The process exits with <code>0</code>, or <code>1</code> if a hook failed or the overall <code>timeout</code> was
+hit.</li>
+</ol>
+<h2 id="options">Options</h2>
+<table><thead><tr><th>Option</th><th>Default</th><th>Description</th></tr></thead><tbody><tr><td><code>servers</code></td><td><code>[]</code></td><td>HTTP or HTTPS servers to drain.</td></tr><tr><td><code>hooks</code></td><td><code>{}</code></td><td>Cleanup functions by name, run after the servers close.</td></tr><tr><td><code>beforeShutdown</code></td><td></td><td>Runs first. Errors are reported and shutdown continues.</td></tr><tr><td><code>delay</code></td><td><code>0</code></td><td>Ms to wait after <code>beforeShutdown</code> before closing servers.</td></tr><tr><td><code>timeout</code></td><td><code>30000</code></td><td>Ms for the whole shutdown before connections are force-closed and it exits 1.</td></tr><tr><td><code>signals</code></td><td><code>[&#x27;SIGTERM&#x27;, &#x27;SIGINT&#x27;]</code></td><td>Signals that start a shutdown, or <code>false</code> to only start it yourself.</td></tr><tr><td><code>exit</code></td><td><code>process.exit</code></td><td>Called with the exit code, or <code>false</code> to not exit.</td></tr><tr><td><code>onEvent</code></td><td></td><td>Called at each step, for logging.</td></tr></tbody></table>
+<h2 id="hooks">Hooks</h2>
+<p>Hooks run after the servers have closed, so nothing new can reach your database while
+it&#x27;s being shut down. Add them up front or later:</p>
+<pre><code class="language-ts">const shutdown = createShutdown({ servers: [server] });
+
+shutdown.addHook(&#x27;db&#x27;, () =&gt; pool.end(), { timeout: 5000 });
+shutdown.addHook(&#x27;flush-logs&#x27;, () =&gt; logger.flush(), { order: 100 });
+shutdown.addHook(&#x27;queue&#x27;, (signal) =&gt; worker.close({ signal }), { order: -1 });
+</code></pre>
+<ul>
+<li>Hooks run in <code>order</code> (lower first, default <code>0</code>), then in the order they were added.</li>
+<li>Each hook gets an <code>AbortSignal</code> that aborts when its <code>timeout</code> is up. Without a
+<code>timeout</code>, a hook can use whatever is left of the overall <code>timeout</code>.</li>
+<li>A failing or timed-out hook is reported and the next one still runs; the exit code
+becomes <code>1</code>. If a hook uses up the overall <code>timeout</code>, the remaining hooks are
+skipped.</li>
+</ul>
+<h2 id="with-health-checks">With health checks</h2>
+<p>Make readiness fail before draining, so traffic moves elsewhere first. With
+<a href="https://www.npmjs.com/package/@the-node-forge/health-check">health-check</a>:</p>
+<pre><code class="language-ts">import { createHealthCheck } from &#x27;@the-node-forge/health-check&#x27;;
+import { createShutdown } from &#x27;@the-node-forge/graceful-shutdown&#x27;;
+
+const health = createHealthCheck({ checks: { db: () =&gt; pool.query(&#x27;select 1&#x27;) } });
+
+createShutdown({
+  servers: [server],
+  beforeShutdown: () =&gt; health.markShuttingDown(),
+  delay: 5000,
+  hooks: { db: () =&gt; pool.end() },
+});
+</code></pre>
+<p>On Kubernetes, keep <code>delay + timeout</code> below the pod&#x27;s <code>terminationGracePeriodSeconds</code>
+(30 seconds by default).</p>
+<h2 id="frameworks">Frameworks</h2>
+<pre><code class="language-ts">// express and koa: app.listen() returns the server
+const server = app.listen(3000);
+createShutdown({ servers: [server] });
+
+// fastify: drain app.server, then let fastify run its own onClose hooks
+await app.listen({ port: 3000 });
+createShutdown({ servers: [app.server], hooks: { fastify: () =&gt; app.close() } });
+</code></pre>
+<h2 id="logging">Logging</h2>
+<pre><code class="language-ts">createShutdown({
+  servers: [server],
+  onEvent: (event) =&gt; logger.info(event, `shutdown: ${event.type}`),
+});
+</code></pre>
+<p>Events, in order: <code>start</code> (with the signal or reason), <code>error</code> (if <code>beforeShutdown</code>
+throws), <code>servers-closed</code>, one <code>hook</code> per hook (with <code>error</code> if it failed), <code>timeout</code>
+(if the overall timeout hit) and <code>done</code> (with the exit code and duration).</p>
+<h2 id="api">API</h2>
+<ul>
+<li><code>createShutdown(options)</code> returns
+<code>{ shutdown, addServer, addHook, shuttingDown, dispose }</code></li>
+<li><code>shutdown(reason?)</code> starts the shutdown yourself and resolves with the exit code.
+Calling it again returns the same promise.</li>
+<li><code>dispose()</code> removes the signal listeners, e.g. in tests.</li>
+</ul>
+<h2 id="license">License</h2>
+<p>MIT</p></main></main></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Docs</div><ul class="footer__items clean-list"><li class="footer__item"><a class="footer__link-item" href="/graceful-shutdown/docs/intro">API</a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Community</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://github.com/The-Node-Forge/graceful-shutdown" target="_blank" rel="noopener noreferrer" class="footer__link-item">GitHub<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div></div><div class="footer__bottom text--center"><div class="footer__copyright">Copyright © 2026 The Node Forge. Built with Docusaurus.</div></div></div></footer></div>
+</body>
+</html>

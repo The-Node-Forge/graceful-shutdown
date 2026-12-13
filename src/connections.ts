@@ -2,8 +2,8 @@ import type { IncomingMessage, ServerResponse } from 'node:http';
 import type { Server, Socket } from 'node:net';
 
 /**
- * Tracks open sockets and how many requests each is serving, so idle keep-alive
- * connections can be closed at shutdown while busy ones finish their response.
+ * Tracks open sockets and how many requests each is serving, so busy keep-alive
+ * connections close once their response is done.
  */
 export class ConnectionTracker {
   private readonly active = new Map<Socket, number>();
@@ -40,18 +40,16 @@ export class ConnectionTracker {
     return this.active.size;
   }
 
-  /** Stops accepting connections and closes idle ones; resolves once the server has closed. */
+  /**
+   * Stops accepting connections and resolves once the server has closed. `server.close()`
+   * closes idle keep-alive connections itself; busy ones close after their response.
+   */
   drain(): Promise<void> {
     this.draining = true;
     const closed = new Promise<void>((resolve) => {
       if (!this.server.listening) return resolve();
       this.server.close(() => resolve());
     });
-    for (const [socket, requests] of this.active) {
-      if (requests === 0) socket.destroySoon();
-    }
-    // also covers keep-alive sockets opened before tracking started
-    (this.server as { closeIdleConnections?: () => void }).closeIdleConnections?.();
     return closed;
   }
 

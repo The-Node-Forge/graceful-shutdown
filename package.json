@@ -1,8 +1,7 @@
 {
-  "name": "@the-node-forge/my-npm-package",
-  "version": "1.0.0",
-  "private": true,
-  "description": "A fully-configured TypeScript NPM package template with built-in CI/CD, automated tests, ESLint, Prettier, and Docusaurus documentation. Get started quickly with best practices for package development",
+  "name": "@the-node-forge/graceful-shutdown",
+  "version": "0.1.0",
+  "description": "Graceful shutdown for Node servers: stop accepting, drain in-flight requests, run ordered cleanup hooks with timeouts, then exit. Zero dependencies.",
   "type": "module",
   "exports": {
     ".": {
@@ -43,16 +42,26 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/The-Node-Forge/npm-template.git"
+    "url": "git+https://github.com/The-Node-Forge/graceful-shutdown.git"
   },
   "keywords": [
+    "graceful",
+    "shutdown",
+    "graceful-shutdown",
+    "sigterm",
+    "signals",
+    "drain",
+    "kubernetes",
+    "docker",
+    "http",
     "express",
-    "typescript",
-    "npm-package"
+    "fastify",
+    "koa",
+    "typescript"
   ],
   "author": {
-    "name": "your name",
-    "url": "https://github.com/your-name"
+    "name": "Lanny MacMillan",
+    "url": "https://github.com/Lanny-MacMillan"
   },
   "license": "MIT",
   "engines": {
@@ -81,5 +90,9 @@
     "typedoc": "^0.28.20",
     "typedoc-plugin-markdown": "^4.14.1",
     "typescript": "^5.9.3"
+  },
+  "homepage": "https://the-node-forge.github.io/graceful-shutdown/",
+  "bugs": {
+    "url": "https://github.com/The-Node-Forge/graceful-shutdown/issues"
   }
 }

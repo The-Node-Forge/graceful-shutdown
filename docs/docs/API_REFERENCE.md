@@ -1,42 +1,31 @@
 ---
 title: API Reference
-description: API parameters, returns, examples.
+description: Options, methods and events.
 sidebar_position: 4
 ---
 
-### `functionName(param1, param2)`
+### `createShutdown(options)`
 
-Description of function.
+| Option           | Default                 | Description                                           |
+| ---------------- | ----------------------- | ----------------------------------------------------- |
+| `servers`        | `[]`                    | HTTP or HTTPS servers to drain.                       |
+| `hooks`          | `{}`                    | Cleanup functions by name.                            |
+| `beforeShutdown` |                         | Runs first.                                           |
+| `delay`          | `0`                     | Ms to wait before closing servers.                    |
+| `timeout`        | `30000`                 | Ms before connections are force-closed (exit code 1). |
+| `signals`        | `['SIGTERM', 'SIGINT']` | Signals that start a shutdown, or `false`.            |
+| `exit`           | `process.exit`          | Called with the exit code, or `false`.                |
+| `onEvent`        |                         | Called for each step.                                 |
 
-**Parameters:**
+Returns `shutdown(reason?)`, `addServer(server)`,
+`addHook(name, fn, { order, timeout })`, `shuttingDown` and `dispose()`.
 
-- `param1` - Type - Description
-- `param2` - Type - Description
+### Events
 
-**Returns:**
+`start`, `error`, `servers-closed`, `hook`, `timeout`, `done`.
 
-- Return Type - Description
+### Exit codes
 
-**Examples:**
-
-```js
-functionName(arg1, arg2);
-```
-
-```js
-const { greet } = require('./packageName');
-
-console.log(greet('Charlie')); // Output: Hello, Charlie!
-```
-
-```js
-import React from 'react';
-import { greet } from './packageName';
-
-const Greeting: React.FC<{ name: string }> = ({ name }) => {
-  return <h1>{greet(name)}</h1>;
-};
-
-export default Greeting;
-
-```
+- `0`: everything closed and every hook succeeded
+- `1`: a hook failed or timed out, the overall timeout was hit, or a second signal
+  arrived

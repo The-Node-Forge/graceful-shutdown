@@ -1,0 +1,8 @@
+.prettierrc
+tsconfig.json
+dist
+coverage
+docs/build
+docs/.docusaurus
+docs/api
+docs/docs/api

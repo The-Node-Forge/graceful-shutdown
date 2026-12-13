@@ -1,0 +1,51 @@
+name: Auto Assign
+
+on:
+  issues:
+    types: [opened]
+  pull_request:
+    types: [opened]
+
+jobs:
+  auto_assign:
+    # bots can't be assigned; the API returns 403 for dependabot[bot]
+    if: github.actor != 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    env:
+      FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+      MAINTAINER: Lanny-MacMillan
+    permissions:
+      issues: write
+      pull-requests: write
+
+    steps:
+      - name: Assign issues to the maintainer and PRs to their author
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          script: |
+            const { owner, repo } = context.repo;
+            const item = context.payload.issue ?? context.payload.pull_request;
+            let assignee = process.env.MAINTAINER;
+
+            if (context.payload.pull_request) {
+              try {
+                await github.rest.issues.checkUserCanBeAssigned({ owner, repo, assignee: item.user.login });
+                assignee = item.user.login;
+              } catch (error) {
+                if (error.status !== 404) throw error;
+              }
+            }
+
+            try {
+              await github.rest.issues.addAssignees({
+                owner,
+                repo,
+                issue_number: item.number,
+                assignees: [assignee],
+              });
+            } catch (error) {
+              // Fork PRs get a read-only token under pull_request.
+              if (!(context.payload.pull_request && error.status === 403)) throw error;
+              core.notice(`Could not assign PR #${item.number} (fork PR, read-only token).`);
+            }

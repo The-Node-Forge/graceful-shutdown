@@ -1,286 +1,152 @@
 <div align="center">
 
-# NPM-Template
+# graceful-shutdown
 
+[![npm](https://img.shields.io/npm/v/@the-node-forge/graceful-shutdown.svg)](https://www.npmjs.com/package/@the-node-forge/graceful-shutdown)
+[![CI](https://github.com/The-Node-Forge/graceful-shutdown/actions/workflows/ci.yaml/badge.svg)](https://github.com/The-Node-Forge/graceful-shutdown/actions/workflows/ci.yaml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-[Documentation](https://the-node-forge.github.io/npm-template/)
+[Documentation](https://the-node-forge.github.io/graceful-shutdown/)
 
- </div>
+</div>
 
-Welcome to The-Node-Forge **npm-template**! This repository serves as a **template**
-for The Node Forge members to quickly scaffold a new **TypeScript-based NPM package**
-with built-in **linting, testing, documentation, and CI/CD**.
+Shut Node servers down without dropping requests. On `SIGTERM` or `SIGINT` it stops
+accepting connections, lets in-flight requests finish, runs your cleanup hooks in
+order, then exits. If anything hangs, a timeout force-closes what's left so the
+process never gets stuck.
 
----
+- **Zero dependencies**, ESM and CommonJS, full TypeScript types
+- Works with Node `http` / `https`, Express, Koa and Fastify
+- Idle keep-alive connections close at once; busy ones close after their response
+- Ordered cleanup hooks with per-hook timeouts and an `AbortSignal`
+- Optional delay so load balancers stop routing to the instance first
+- A second signal forces an immediate exit
 
-# ✨ Getting Started
+## Installation
 
-To use this template, follow these steps:
+```sh
+npm install @the-node-forge/graceful-shutdown
+```
 
-1. **Create a new repo from this template** (GitHub → "Use this template").
-2. **Update `package.json`**:
-   - Remove `"private": true` (it stops the template itself from being published).
-   - `"name"` → your package name, e.g. `@the-node-forge/my-package`.
-   - `"description"`, `"keywords"`, `"author"` and `"repository"`.
-3. **Update the package checks** in `tests/package/`:
-   - `exports.json` → the function names your package exports.
-   - `isolated.ts` → import from your package name, the way a consumer would.
-   - `consumer-dev-deps.json` (optional) → packages a real consumer already has, e.g.
-     `["@types/node@22"]` when your public types use Node types.
-4. **Install dependencies and build**:
-   ```sh
-   npm install
-   npm run test:package
-   ```
+Requires Node.js 22 or later.
 
-### 📦 Package layout
-
-- Node **22+**, `"type": "module"`.
-- Builds both **ESM** (`dist/esm`) and **CommonJS** (`dist/cjs`) with an `exports`
-  map, so `import` and `require` both work and get the right types.
-- Use `.js` extensions in relative imports inside `src/` (`./greet.js`); TypeScript
-  checks this.
-- Add subpath exports (e.g. `./middleware/express`) to the `exports` map in
-  `package.json` with the same `import` / `require` shape.
-
----
-
-## 📜 Available Scripts
-
-The `package.json` includes several useful scripts:
-
-| Script                  | Description                                  |
-| ----------------------- | -------------------------------------------- |
-| `npm run test`          | Runs Jest tests.                             |
-| `npm run test:watch`    | Runs Jest in watch mode.                     |
-| `npm run test:coverage` | Runs Jest with coverage report.              |
-| `npm run format`        | Formats the code using Prettier.             |
-| `npm run format:check`  | Checks if code follows Prettier formatting.  |
-| `npm run lint`          | Runs ESLint to check for issues.             |
-| `npm run lint:fix`      | Automatically fixes lint issues.             |
-| `npm run typecheck`     | Type-checks `src/` without emitting.         |
-| `npm run build`         | Builds ESM and CJS output into `dist/`.      |
-| `npm run test:package`  | Builds, packs and test-installs the tarball. |
-| `npm run docs:build`    | Builds documentation using Docusaurus.       |
-| `npm run docs:start`    | Runs Docusaurus locally for preview.         |
-| `npm run docs:clean`    | Cleans and rebuilds documentation.           |
-| `npm run docs:deploy`   | Deploys docs to GitHub Pages.                |
-
----
-
-# 📘 Documentation with Docusaurus
-
-This repository uses **Docusaurus** to generate project documentation. Documentation
-lives in the `docs/docs/` folder.
-
-## ✏️ Customizing Documentation
-
-## 1️⃣ Enable github pages for your repo
-
-- Start by going to this repo in github vselect settings > pages > (build and
-  development) > deploy from branch > gh-pages > /(root)
-
-## 2️⃣ Where to Edit Documentation
-
-#### 📂 **`docs/docusaurus.config.ts`**
-
-- remove any instance of /npm-template/ and add your /repo-name/
-- Edit baseUrl to match repo name /repo-name/.
-- Edit meta data to matcg your package details, comments left to help
-
-#### 📂 **`docs/docs/`**
-
-- Houses main documentation files.
-
-#### 📂 **`docs/docs/api/`**
-
-- **Autogenerated API documentation** from JSDoc comments. Generated at build time
-  and not committed.
-
-#### 📂 **`docs/docs/`**
-
-- 6 Guides written in Markdown, all need to be filled out.
-- API_REFERENCE, CHANGELOG, CODE_OF_CONDUCT, INSTALLATION, USAGE, intro.md (use
-  readme.md info)
-
-#### 📂 **`docs/static/PROJECTMARKDOWN.md`**
-
-- Add your project readme here, this is your documentation landing page
-
-#### 📂 **`docs/src/components/HomepageFeatures/index.tsx`**
-
-- Edit Documentation Splashpage.
-
----
-
-# 🛠️ Auto-Generating API Documentation
-
-This repository uses **JSDoc** to document code and generate API references
-automatically.
-
-## 🔍 How Auto Documentation Works
-
-- 📂 **`docs/docs/api/`** → Contains autogenerated documentation.
-- **JSDoc comments** inside TypeScript files provide function and class
-  documentation.
-- **Docusaurus and TypeDoc** process these comments into readable documentation.
-
-#### ✅ Example JSDoc Comment
+## Usage
 
 ```ts
-/**
- * Generates a unique package identifier based on package name and version.
- *
- * @param {string} packageName - The name of the NPM package.
- * @param {string} version - The package version (must follow SemVer: MAJOR.MINOR.PATCH).
- * @returns {string} A unique identifier in the format "packageName@version".
- * @throws {Error} Throws an error if the version is not in SemVer format.
- *
- * @example
- * const packageId = generatePackageIdentifier("my-awesome-package", "1.2.3");
- * console.log(packageId); // "my-awesome-package@1.2.3"
- */
+import express from 'express';
+import { createShutdown } from '@the-node-forge/graceful-shutdown';
 
-export function generatePackageIdentifier(
-  packageName: string,
-  version: string,
-): string {
-  const semverRegex = /^\d+\.\d+\.\d+$/;
+const app = express();
+const server = app.listen(3000);
 
-  if (!semverRegex.test(version)) {
-    throw new Error(
-      'Invalid version format. Must follow Semantic Versioning: MAJOR.MINOR.PATCH',
-    );
-  }
-
-  return `${packageName}@${version}`;
-}
+createShutdown({
+  servers: [server],
+  hooks: {
+    queue: () => worker.close(),
+    db: () => pool.end(),
+  },
+});
 ```
 
-#### 🔄 Generating API Documentation
+When the process receives `SIGTERM` (Docker, Kubernetes, systemd, Heroku and most
+platforms send it before stopping a container) or `SIGINT` (Ctrl+C):
 
-To generate API documentation based on JSDoc comments, run:
+1. `beforeShutdown` runs, e.g. to make readiness probes fail.
+2. It waits `delay` ms, so load balancers notice and stop sending traffic.
+3. The servers stop accepting connections. Idle keep-alive connections close at once.
+   Requests already in progress finish, then their connections close.
+4. Hooks run one at a time, in order, each with its own timeout.
+5. The process exits with `0`, or `1` if a hook failed or the overall `timeout` was
+   hit.
 
-```sh
-npm run docs:build
+## Options
+
+| Option           | Default                 | Description                                                                   |
+| ---------------- | ----------------------- | ----------------------------------------------------------------------------- |
+| `servers`        | `[]`                    | HTTP or HTTPS servers to drain.                                               |
+| `hooks`          | `{}`                    | Cleanup functions by name, run after the servers close.                       |
+| `beforeShutdown` |                         | Runs first. Errors are reported and shutdown continues.                       |
+| `delay`          | `0`                     | Ms to wait after `beforeShutdown` before closing servers.                     |
+| `timeout`        | `30000`                 | Ms for the whole shutdown before connections are force-closed and it exits 1. |
+| `signals`        | `['SIGTERM', 'SIGINT']` | Signals that start a shutdown, or `false` to only start it yourself.          |
+| `exit`           | `process.exit`          | Called with the exit code, or `false` to not exit.                            |
+| `onEvent`        |                         | Called at each step, for logging.                                             |
+
+## Hooks
+
+Hooks run after the servers have closed, so nothing new can reach your database while
+it's being shut down. Add them up front or later:
+
+```ts
+const shutdown = createShutdown({ servers: [server] });
+
+shutdown.addHook('db', () => pool.end(), { timeout: 5000 });
+shutdown.addHook('flush-logs', () => logger.flush(), { order: 100 });
+shutdown.addHook('queue', (signal) => worker.close({ signal }), { order: -1 });
 ```
 
-This will create or update documentation inside `docs/docs/api/`.
+- Hooks run in `order` (lower first, default `0`), then in the order they were added.
+- Each hook gets an `AbortSignal` that aborts when its `timeout` is up. Without a
+  `timeout`, a hook can use whatever is left of the overall `timeout`.
+- A failing or timed-out hook is reported and the next one still runs; the exit code
+  becomes `1`. If a hook uses up the overall `timeout`, the remaining hooks are
+  skipped.
 
-To preview the changes, run:
+## With health checks
 
-```sh
-npm run docs:start
+Make readiness fail before draining, so traffic moves elsewhere first. With
+[health-check](https://www.npmjs.com/package/@the-node-forge/health-check):
+
+```ts
+import { createHealthCheck } from '@the-node-forge/health-check';
+import { createShutdown } from '@the-node-forge/graceful-shutdown';
+
+const health = createHealthCheck({ checks: { db: () => pool.query('select 1') } });
+
+createShutdown({
+  servers: [server],
+  beforeShutdown: () => health.markShuttingDown(),
+  delay: 5000,
+  hooks: { db: () => pool.end() },
+});
 ```
 
-## 3️⃣ Building & Running Documentation
+On Kubernetes, keep `delay + timeout` below the pod's `terminationGracePeriodSeconds`
+(30 seconds by default).
 
-After you edit or majke any documentation changes you want to clean, and rebuild your
-docs
+## Frameworks
 
-To generate and preview documentation:
+```ts
+// express and koa: app.listen() returns the server
+const server = app.listen(3000);
+createShutdown({ servers: [server] });
 
-```sh
-npm run docs:clean   # rm -rf docs/build and runs build
-npm run docs:start   # Run the docs locally
+// fastify: drain app.server, then let fastify run its own onClose hooks
+await app.listen({ port: 3000 });
+createShutdown({ servers: [app.server], hooks: { fastify: () => app.close() } });
 ```
 
-- Open **`http://localhost:3000/`** to view the site.
+## Logging
 
-#### To deploy to GitHub Pages:
-
-Your Docusaurus docs will build to github pages on push to main. Make sure all docs
-are filled out for a properly scaffolded documention gh-page
-
----
-
-## 🛠️ Code Quality & Formatting
-
-This template includes **ESLint** and **Prettier** to enforce code quality.
-
-### 🛠️ ESLint Configuration
-
-- Enforces best practices and TypeScript rules.
-- Ignores everything in `/docs/` (Docusaurus files).
-- Auto-fixes issues using:
-  ```sh
-  npm run lint:fix
-  ```
-
-### 🔧 Prettier Configuration
-
-- Formats the code automatically.
-- Enforces consistent spacing, semicolons, and line breaks.
-
-To apply formatting:
-
-```sh
-npm run format
+```ts
+createShutdown({
+  servers: [server],
+  onEvent: (event) => logger.info(event, `shutdown: ${event.type}`),
+});
 ```
 
----
+Events, in order: `start` (with the signal or reason), `error` (if `beforeShutdown`
+throws), `servers-closed`, one `hook` per hook (with `error` if it failed), `timeout`
+(if the overall timeout hit) and `done` (with the exit code and duration).
 
-## ⚖️ Continuous Integration (CI)
+## API
 
-### 🔄 What CI Does (`.github/workflows/ci.yaml`)
+- `createShutdown(options)` returns
+  `{ shutdown, addServer, addHook, shuttingDown, dispose }`
+- `shutdown(reason?)` starts the shutdown yourself and resolves with the exit code.
+  Calling it again returns the same promise.
+- `dispose()` removes the signal listeners, e.g. in tests.
 
-Runs on every pull request and on pushes to `main`, on Node 22 and 24. CI only
-**checks**; it never commits to your branch. Run `npm run format` and
-`npm run lint:fix` locally before pushing.
+## License
 
-| Step                   | Purpose                                               |
-| ---------------------- | ----------------------------------------------------- |
-| ✅ **Format / Lint**   | `prettier --check` and `eslint`.                      |
-| ✅ **Typecheck**       | `tsc --noEmit`.                                       |
-| ✅ **Check for Tests** | Fails if there are no test files.                     |
-| ✅ **Run Jest Tests**  | Unit tests with coverage (uploaded as an artifact).   |
-| ✅ **Audit**           | Fails on high-severity advisories in runtime deps.    |
-| ✅ **Verify Tarball**  | Packs the package and test-installs it as a consumer. |
-| ✅ **Docs Build**      | Makes sure the Docusaurus site still builds.          |
-
-CodeQL (`codeql.yaml`) scans the code on pull requests, on `main`, and weekly.
-
----
-
-## 🚀 Publishing (`.github/workflows/publish.yaml`)
-
-Publishing uses **npm trusted publishing** (OIDC) with provenance, so no npm token is
-stored in the repo.
-
-**One-time setup:** the first version has to be published by hand
-(`npm publish --access public`). Then on npmjs.com open the package → Settings →
-Trusted Publisher → GitHub Actions, and enter organization `The-Node-Forge`, your
-repository name, and workflow `publish.yaml`.
-
-**Each release:**
-
-1. Bump `version` in `package.json` and add a `### vX.Y.Z - YYYY-MM-DD` entry to
-   `docs/docs/CHANGELOG.md`; merge to `main`.
-2. Tag and push:
-   ```sh
-   git tag v1.2.0 && git push origin v1.2.0
-   ```
-
-The workflow checks the tag matches `package.json` and is on `main`, runs the tests,
-publishes to npm, and creates a GitHub release from the changelog entry. Tags with a
-prerelease suffix (`v1.2.0-beta.1`) publish under the `next` dist-tag.
-
----
-
-## 🌟 Final Checklist for New Repos
-
-✔ **Update `package.json`** and `tests/package/`  
-✔ **Modify documentation** in `docs/`  
-✔ **Enable GitHub Pages** (deploy from the `gh-pages` branch)  
-✔ **Set up npm trusted publishing** after the first publish  
-✔ **Run tests before committing** (`npm run test`)  
-✔ **Ensure CI passes before merging**
-
----
-
-## 💡 Need Help?
-
-If you run into any issues, reach out to **The Node Forge team** on GitHub!
-
-Happy coding! 🚀
+MIT

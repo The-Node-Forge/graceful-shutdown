@@ -6,34 +6,11 @@ sidebar_position: 1
 
 # Documentation Index
 
-Welcome to the documentation for **NPM-Template**. Below is a list of available
-guides:
+**graceful-shutdown** stops Node servers without dropping requests: it stops
+accepting connections, lets in-flight requests finish, runs cleanup hooks in order
+and exits, with a timeout so it never hangs.
 
-## Description
-
-**A fully-configured TypeScript NPM package template with built-in CI/CD, automated
-tests, ESLint, Prettier, and Docusaurus documentation. Get started quickly with best
-practices for package development**
-
-### 📌 Getting Started
-
-- [Installation Guide](./INSTALLATION.md)
-- [Usage Instructions](./USAGE.md)
-
-<!-- - [Configuration](..guides/CONFIGURATION.md) -->
-
-### 🔧 Developer Guide
-
-<!-- - [Contributing](./CONTRIBUTING.md) -->
-
+- [Installation](./INSTALLATION.md)
+- [Usage](./USAGE.md)
 - [API Reference](./API_REFERENCE.md)
 - [Changelog](./CHANGELOG.md)
-
-### 📜 Community & Policies
-
-- [Code of Conduct](./CODE_OF_CONDUCT.md)
-
----
-
-Need help? Check out our
-[Discussions](https://github.com/The-Node-Forge/{{REPO_NAME}}/discussions).

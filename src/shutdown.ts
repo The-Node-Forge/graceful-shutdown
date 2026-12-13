@@ -68,8 +68,13 @@ export const createShutdown = (options: ShutdownOptions = {}): Shutdown => {
   options.servers?.forEach(addServer);
   Object.entries(options.hooks ?? {}).forEach(([name, fn]) => addHook(name, fn));
 
-  const runHook = async (hook: Hook, budget: number) => {
+  /** Resolves to `ok`, `failed`, or `budget` when the hook used up the overall time. */
+  const runHook = async (
+    hook: Hook,
+    budget: number,
+  ): Promise<'ok' | 'failed' | 'budget'> => {
     const limit = Math.max(0, Math.min(hook.timeout ?? budget, budget));
+    const capped = hook.timeout === undefined || hook.timeout >= budget;
     const controller = new AbortController();
     const start = performance.now();
     let timer: ReturnType<typeof setTimeout> | undefined;
@@ -89,7 +94,7 @@ export const createShutdown = (options: ShutdownOptions = {}): Shutdown => {
         name: hook.name,
         durationMs: Math.round(performance.now() - start),
       });
-      return true;
+      return 'ok';
     } catch (error) {
       emit({
         type: 'hook',
@@ -97,7 +102,7 @@ export const createShutdown = (options: ShutdownOptions = {}): Shutdown => {
         durationMs: Math.round(performance.now() - start),
         error,
       });
-      return false;
+      return capped && error instanceof HookTimeoutError ? 'budget' : 'failed';
     } finally {
       clearTimeout(timer);
     }
@@ -139,7 +144,9 @@ export const createShutdown = (options: ShutdownOptions = {}): Shutdown => {
       );
       for (const hook of ordered) {
         if (timedOut) break;
-        ok = (await runHook(hook, left())) && ok;
+        const result = await runHook(hook, left());
+        if (result === 'budget') return 'timeout' as const;
+        ok = result === 'ok' && ok;
       }
       return ok;
     };
@@ -175,7 +182,11 @@ export const createShutdown = (options: ShutdownOptions = {}): Shutdown => {
     }
     void shutdown(signal);
   };
-  signals.forEach((signal) => process.on(signal, onSignal));
+  // bound per signal: listeners only get the name for real OS signals, not process.emit
+  const listeners = signals.map(
+    (signal) => [signal, () => onSignal(signal)] as const,
+  );
+  listeners.forEach(([signal, listener]) => process.on(signal, listener));
 
   return {
     shutdown,
@@ -185,7 +196,7 @@ export const createShutdown = (options: ShutdownOptions = {}): Shutdown => {
       return running !== undefined;
     },
     dispose() {
-      signals.forEach((signal) => process.off(signal, onSignal));
+      listeners.forEach(([signal, listener]) => process.off(signal, listener));
     },
   };
 };
